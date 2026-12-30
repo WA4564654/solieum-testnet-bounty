@@ -1,0 +1,30 @@
+// CradleScript — deliberately VULNERABLE: an OPEN mint. `mint` writes a money mapping with no
+// owner/role check, so anyone can mint themselves unlimited tokens.
+// USVE flags it (MAPAUTH-001, MEDIUM) — blocks at `--fail-on medium`.
+// Secure counterpart: token.cradle / roles.cradle (require(caller == owner) before minting).
+// Verify it:  cradle verify examples/open_mint.cradle
+//   mint(): unguarded write to a mapping -> USVE-MAPAUTH-001
+// NOT USVE-AC-001: that one means an unguarded write to a `protected` slot, and `mint` writes
+// `balances`/`totalSupply`, which are not protected. MAPAUTH-001 is the finding for this shape.
+
+blueprint OpenMint {
+    // Each chain keeps its own supply: this sample is meant to be read one chain at a time.
+    supply local;
+    store {
+        balances: map<address, u64>;
+        totalSupply: u64 = 0;
+        owner: address protected = sender;
+    }
+
+    setup {}
+
+    // VULNERABLE: no `require(caller == owner, NotOwner)` — anyone can mint to anyone.
+    // ▸ action mint(to: address, amount: u64)  —  writes balances, totalSupply
+    mints action mint(to: address, amount: u64) {
+        balances[to] = checked_add(balances[to], amount);      // MAPAUTH-001: unguarded write
+        totalSupply = checked_add(totalSupply, amount);
+    }
+
+    // ▸ action balanceOf(who: address)  —  view (read-only); returns u64
+    read action balanceOf(who: address) -> u64 { give balances[who]; }
+}

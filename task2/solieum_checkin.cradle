@@ -1,0 +1,35 @@
+// CradleScript — Minimal Solieum Devnet Check-In Counter Contract (Task 2)
+// Tracks total check-ins and per-caller check-in counts, with owner-only reset.
+
+blueprint SolieumCheckIn {
+    store {
+        totalCheckIns: u64 = 0;
+        userCheckIns: map<address, u64>;
+        owner: address protected = sender;
+    }
+
+    signal CheckedIn(by: address, userTotal: u64, globalTotal: u64);
+    signal Reset(by: address);
+
+    setup {}
+
+    action checkIn() {
+        userCheckIns[sender] = checked_add(userCheckIns[sender], 1);
+        totalCheckIns = checked_add(totalCheckIns, 1);
+        announce CheckedIn(sender, userCheckIns[sender], totalCheckIns);
+    }
+
+    action resetTotal() {
+        ensure(sender == owner, NotOwner);
+        totalCheckIns = 0;
+        announce Reset(sender);
+    }
+
+    read action getTotal() -> u64 {
+        give totalCheckIns;
+    }
+
+    read action getUserCount(who: address) -> u64 {
+        give userCheckIns[who];
+    }
+}

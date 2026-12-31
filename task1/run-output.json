@@ -1,0 +1,82 @@
+{
+  "rpc": "https://rpc.testnet.solieum.com/solana",
+  "commitment": "processed",
+  "timestamp": "2026-12-31T01:24:46.091Z",
+  "sender": "4E4Ke897rDjsEkkquDYVwgQZ9SnSKDZ56Yc9roUsHsoa",
+  "recipient": "EFSDhuNjUM6NTCcHARFfsPkqXYEPTwyri6ptPTYQihzH",
+  "transfers": [
+    {
+      "index": 1,
+      "amountLamports": 1000000,
+      "amountSol": 0.001,
+      "signature": "4KQHBdk5bWyF9MXsj1wpLw59QiDyEEKLvcMFzGYKK2zhEcock3ooKTVzXSoiEhQnqDhz9CLBc6dvs6VSPjcot2HG",
+      "sendRawTransactionMs": 371,
+      "getSignatureStatusesMs": 364,
+      "totalMs": 1108,
+      "slot": 1307,
+      "confirmationStatus": "processed",
+      "err": null,
+      "txExplorerUrl": "https://explorer.testnet.solieum.com/tx/4KQHBdk5bWyF9MXsj1wpLw59QiDyEEKLvcMFzGYKK2zhEcock3ooKTVzXSoiEhQnqDhz9CLBc6dvs6VSPjcot2HG",
+      "blockExplorerUrl": "https://explorer.testnet.solieum.com/block/1307"
+    },
+    {
+      "index": 2,
+      "amountLamports": 1500000,
+      "amountSol": 0.0015,
+      "signature": "4gEWLEZ2zVsQEoJXDqMdEyzPcRNt6Ky33W5xqqnA5vGwmDHbxET2pyx5RsJ77PcYjLCNupG1qhboGnepbX7RxMkZ",
+      "sendRawTransactionMs": 380,
+      "getSignatureStatusesMs": 352,
+      "totalMs": 1097,
+      "slot": 1308,
+      "confirmationStatus": "processed",
+      "err": null,
+      "txExplorerUrl": "https://explorer.testnet.solieum.com/tx/4gEWLEZ2zVsQEoJXDqMdEyzPcRNt6Ky33W5xqqnA5vGwmDHbxET2pyx5RsJ77PcYjLCNupG1qhboGnepbX7RxMkZ",
+      "blockExplorerUrl": "https://explorer.testnet.solieum.com/block/1308"
+    },
+    {
+      "index": 3,
+      "amountLamports": 2000000,
+      "amountSol": 0.002,
+      "signature": "38rfNUACp8SbKVSV3dsRb66jEb7ywL5JhGBmZFSBbRgayavmsso3CMog5ysXiHK7yjiiQ2nbdA6TMSviTUFaNnSq",
+      "sendRawTransactionMs": 379,
+      "getSignatureStatusesMs": 352,
+      "totalMs": 1134,
+      "slot": 1309,
+      "confirmationStatus": "processed",
+      "err": null,
+      "txExplorerUrl": "https://explorer.testnet.solieum.com/tx/38rfNUACp8SbKVSV3dsRb66jEb7ywL5JhGBmZFSBbRgayavmsso3CMog5ysXiHK7yjiiQ2nbdA6TMSviTUFaNnSq",
+      "blockExplorerUrl": "https://explorer.testnet.solieum.com/block/1309"
+    }
+  ],
+  "failedTransactionTest": {
+    "rejected": true,
+    "elapsedMs": 745,
+    "errorName": "Error",
+    "errorMessage": "Simulation failed. \nMessage: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1. \nLogs: \n[\n  \"Program 11111111111111111111111111111111 invoke [1]\",\n  \"Transfer: insufficient lamports 95480000, need 100000000000\",\n  \"Program 11111111111111111111111111111111 failed: custom program error: 0x1\"\n]. \nCatch the `SendTransactionError` and call `getLogs()` on it for full details.",
+    "logs": [
+      "Program 11111111111111111111111111111111 invoke [1]",
+      "Transfer: insufficient lamports 95480000, need 100000000000",
+      "Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+    ],
+    "balanceBeforeLamports": 95485000,
+    "balanceAfterLamports": 95485000,
+    "feeChargedLamports": 0
+  },
+  "getTransactionProbe": {
+    "supported": false,
+    "error": "403 Forbidden: {\"jsonrpc\":\"2.0\",\"id\":\"9c8e3c5f-1484-4f9f-a6fa-f8804047c069\",\"error\":{\"code\":-32601,\"message\":\"method not available through this endpoint: getTransaction (not a method this endpoint forwards)\"}}"
+  },
+  "initialBalances": {
+    "senderLamports": 100000000,
+    "senderSol": 0.1,
+    "recipientLamports": 0,
+    "recipientSol": 0
+  },
+  "afterTransfersBalances": {
+    "senderLamports": 95485000,
+    "senderSol": 0.095485,
+    "recipientLamports": 4500000,
+    "recipientSol": 0.0045,
+    "recipientDeltaLamports": 4500000
+  }
+}
